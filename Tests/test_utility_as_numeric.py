@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from typing import Union
+from typing import Union, get_type_hints
 import sys
 sys.path.insert(0, 'path/to/your/module')  # Adjust for your layout
 
@@ -108,6 +108,11 @@ class TestAsNumericWithErrorsIgnore:
     def test_ignore_returns_original(self, value, dtype):
         result = as_numeric(value, numeric_dtype=dtype, errors='ignore')
         assert result == value
+
+
+def test_type_hints_are_valid():
+    """Python 3.12 and 3.13 evaluate the hints on import, so a bad one breaks `import researchpy`."""
+    get_type_hints(as_numeric)
 
 
 class TestAsNumericWithAnyDtype:
