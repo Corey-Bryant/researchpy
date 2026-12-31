@@ -82,10 +82,10 @@ def _infer_numeric_from_string(value: str, decimal_format: str = '.') -> tuple[f
 
 
 def as_numeric(value: object,
-               numeric_dtype: Union[float | int | any] = float,
+               numeric_dtype: Union[float | int | Any] = float,
                errors: str = "raise",
                ndigits: Optional[int] = None,
-               ) -> Union[float | int | any]:
+               ) -> Union[float | int | Any]:
     """Converts a value to Python built-in numeric, and if not possible, returns original value if 'errors=raise' (default).
 
     Parameters
@@ -140,7 +140,7 @@ def as_numeric(value: object,
     """
 
     def _to_numeric(scalar,
-                    _numeric_dtype: Union[float | int | any] = float,
+                    _numeric_dtype: Union[float | int | Any] = float,
                     _ndigits: int | None = None,
                     ) -> Union[float, int, object]:
         """
